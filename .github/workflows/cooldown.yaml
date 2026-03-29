@@ -8,12 +8,6 @@ jobs:
   cooldown:
     runs-on: ubuntu-latest
     steps:
-      - name: Set up Go
-        if: github.event.pull_request.user.login == 'dependabot[bot]'
-        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
-        with:
-          go-version: stable
-
       - name: Fetch Dependabot metadata
         if: github.event.pull_request.user.login == 'dependabot[bot]'
         id: metadata
@@ -23,9 +17,7 @@ jobs:
 
       - name: Check versions are latest
         if: github.event.pull_request.user.login == 'dependabot[bot]'
-        env:
-          DEPENDENCIES_JSON: ${{ steps.metadata.outputs.updated-dependencies-json }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          go install github.com/jandubois/cooldown/cmd/cooldown@main
-          cooldown check
+        uses: jandubois/cooldown@v1
+        with:
+          dependencies-json: ${{ steps.metadata.outputs.updated-dependencies-json }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
