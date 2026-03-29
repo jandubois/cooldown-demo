@@ -8,16 +8,6 @@ jobs:
   cooldown:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch Dependabot metadata
+      - name: Cooldown check
         if: github.event.pull_request.user.login == 'dependabot[bot]'
-        id: metadata
-        uses: dependabot/fetch-metadata@21025c705c08248db411dc16f3619e6b5f9ea21a # v2.5.0
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Check versions are latest
-        if: github.event.pull_request.user.login == 'dependabot[bot]'
-        uses: jandubois/cooldown@v1
-        with:
-          dependencies-json: ${{ steps.metadata.outputs.updated-dependencies-json }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+        uses: jandubois/cooldown@a6b75d6cf4b7845675a2ef0168e99528af4f4821
