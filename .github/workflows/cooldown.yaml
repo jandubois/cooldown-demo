@@ -10,4 +10,4 @@ jobs:
     steps:
       - name: Cooldown check
         if: github.event.pull_request.user.login == 'dependabot[bot]'
-        uses: jandubois/cooldown@a6b75d6cf4b7845675a2ef0168e99528af4f4821
+        uses: jandubois/cooldown@94eb792340da7771981c2a2bfb193a339fcfe17b
