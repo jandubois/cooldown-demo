@@ -2,6 +2,6 @@
   "name": "cooldown-demo",
   "private": true,
   "devDependencies": {
-    "vite": "8.0.0"
+    "vite": "8.0.8"
   }
 }
